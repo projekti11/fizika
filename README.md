@@ -2,7 +2,7 @@
 
 Detyra laboratori në fizikë. Punoi: **Dion Durma**
 
-Faqja: https://benten1200.github.io/renia-e-lire/
+Faqja: https://projekti11.github.io/fizika/
 
 ## Temat
 
