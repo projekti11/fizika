@@ -1,13 +1,14 @@
-# Rënia e lirë
+# Laboratori i Fizikës
 
-Detyrë laboratori në fizikë. Punoi: **Dion Durma**
+Detyra laboratori në fizikë. Punoi: **Dion Durma**
 
-Tre objekte (pupla, zari dhe tapa e verës) hidhen nga e njëjta lartësi, fillimisht veç e veç dhe pastaj të vendosura mbi një fletore. Faqja përmban:
+Faqja: https://benten1200.github.io/renia-e-lire/
 
-- qëllimin, teorinë dhe formulën t = √(2h/g)
-- mjetet dhe ecurinë e punës
-- një simulim të rënies (veç e veç / mbi fletore)
-- tabelën e matjeve me mesataren dhe g = 2h/t²
-- grafikun krahasues, vëzhgimet dhe përfundimin
+## Temat
 
-Hape `index.html` në shfletues, ose shiko faqen në GitHub Pages.
+1. **Rënia e lirë**: pupla, zari dhe tapa e verës hidhen nga e njëjta lartësi, veç e veç dhe mbi një fletore.
+2. **Lavjerrësi**: si varet perioda nga gjatësia, masa dhe këndi; llogaritja e g.
+3. **Stafeta**: shpejtësia e çdo vrapuesi dhe shpejtësia mesatare e ekipit; ndërrimi i shkopit.
+4. **Lëvizja drejtvizore**: lëvizja e njëtrajtshme dhe lëvizja njëtrajtësisht e përshpejtuar.
+
+Çdo temë ka teorinë, mjetet, ecurinë e punës, një simulim interaktiv, tabelën e matjeve me grafik, vëzhgimet, përfundimin dhe një test të shkurtër.

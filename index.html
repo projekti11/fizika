@@ -4,733 +4,763 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="author" content="Dion Durma">
+<meta name="description" content="Katër detyra laboratori në fizikë: Rënia e lirë, Lavjerrësi, Stafeta, Lëvizja drejtvizore.">
 <style>
 :root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px}
 img{max-width:100%}
 [hidden]{display:none!important}
 </style>
-<title>Rënia e lirë</title>
+<title>Laboratori i Fizikës</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Literata:opsz,wght@7..72,400;7..72,600&family=JetBrains+Mono:wght@400;600&family=Caveat:wght@500;700&display=swap">
-<style>
-/* Layout: one lab-notebook page on graph paper, red margin rule at left, sections stacked like a lab report */
-:root {
-  --paper: #f6f8fc;
-  --grid: #e3e9f3;
-  --card: #ffffff;
-  --ink: #1a2847;
-  --muted: #5a6683;
-  --line: #cfd8e8;
-  --accent: #2d58cf;
-  --accent-soft: #e4ebfb;
-  --margin: #d2533a;
-  --mark: #f6d64a;
-  --feather: #8b8fa0;
-  --dice: #f4f4f1;
-  --dice-pip: #1a2847;
-  --cork: #c79a62;
-  --cork-dark: #8f6638;
-  --notebook: #2d58cf;
-  --series2: #d2533a;
-  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --f-body: "Literata", Georgia, "Times New Roman", serif;
-  --f-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
-  --f-hand: "Caveat", "Segoe Print", "Comic Sans MS", cursive;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #0f1420; --grid: #182031; --card: #151c2b; --ink: #e2e8f5; --muted: #98a4c0;
-    --line: #2a3550; --accent: #7f9dff; --accent-soft: #1d2945; --margin: #e57c63; --mark: #d8b63a;
-    --feather: #b9bdcc; --dice: #e9e9e4; --dice-pip: #121826; --cork: #cfa36d; --cork-dark: #97703f;
-    --notebook: #6f8ff5; --series2: #e57c63;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --paper: #0f1420; --grid: #182031; --card: #151c2b; --ink: #e2e8f5; --muted: #98a4c0;
-  --line: #2a3550; --accent: #7f9dff; --accent-soft: #1d2945; --margin: #e57c63; --mark: #d8b63a;
-  --feather: #b9bdcc; --dice: #e9e9e4; --dice-pip: #121826; --cork: #cfa36d; --cork-dark: #97703f;
-  --notebook: #6f8ff5; --series2: #e57c63;
-  color-scheme: dark;
-}
-
-body {
-  background-color: var(--paper);
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 24px 24px;
-  color: var(--ink);
-  font-family: var(--f-body);
-  font-size: 16.5px;
-  line-height: 1.6;
-}
-.page {
-  max-width: 900px;
-  margin: 0 auto;
-  padding-block: 40px 72px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  display: grid;
-  gap: 56px;
-}
-.sheet { position: relative; }
-@media (min-width: 980px) {
-  .page { padding-left: 64px; }
-  .page::before {
-    content: ""; position: absolute; top: 0; bottom: 0; width: 2px;
-    margin-left: -32px; background: var(--margin); opacity: .55;
-  }
-  .page { position: relative; }
-}
-
-h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.1; }
-h1 { font-size: clamp(2.6rem, 7vw, 4.4rem); font-weight: 800; letter-spacing: -0.02em; }
-h2 { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.01em; }
-h3 { font-size: 1.1rem; font-weight: 600; }
-p { margin: 0; max-width: 66ch; }
-.eyebrow {
-  font-family: var(--f-mono); font-size: .78rem; text-transform: uppercase;
-  letter-spacing: .12em; color: var(--muted);
-}
-.hand { font-family: var(--f-hand); font-size: 1.45rem; line-height: 1.2; color: var(--accent); }
-.hl { background: linear-gradient(transparent 55%, color-mix(in srgb, var(--mark) 70%, transparent) 55%); padding: 0 .1em; }
-section { display: grid; gap: 18px; }
-.sec-head { display: grid; gap: 6px; }
-
-/* Hero */
-header { display: grid; gap: 18px; }
-.hero-objs { display: flex; flex-wrap: wrap; gap: 10px; }
-.chip {
-  display: inline-flex; align-items: center; gap: 8px;
-  border: 1px solid var(--line); background: var(--card);
-  border-radius: 999px; padding: 4px 14px 4px 6px; font-size: .95rem;
-}
-.chip canvas { width: 28px; height: 28px; }
-.lead { font-size: 1.15rem; }
-.topline { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 20px; }
-.author { font-family: var(--f-hand); font-size: 1.6rem; line-height: 1; color: var(--accent); white-space: nowrap; }
-.author b { font-weight: 700; }
-
-/* Theory */
-.two { display: grid; grid-template-columns: 1fr; gap: 24px; }
-@media (min-width: 760px) { .two { grid-template-columns: 1.4fr 1fr; } }
-.two > * { min-width: 0; }
-.formula {
-  background: var(--card); border: 1px solid var(--line); border-radius: 10px;
-  padding: 18px 20px; display: grid; gap: 10px; align-content: start;
-}
-.formula .big { font-family: var(--f-mono); font-size: 1.5rem; font-weight: 600; color: var(--accent); }
-.formula small { color: var(--muted); font-size: .9rem; }
-.prose { display: grid; gap: 12px; }
-
-ul.tools { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px 20px; }
-ul.tools li { border-bottom: 1px dashed var(--line); padding: 6px 0; }
-ul.tools b { font-weight: 600; }
-
-ol.steps { margin: 0; padding-left: 1.4em; display: grid; gap: 10px; max-width: 70ch; }
-ol.steps li::marker { font-family: var(--f-mono); font-weight: 600; color: var(--accent); }
-
-/* Simulation */
-.sim {
-  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
-  display: grid; gap: 0; overflow: hidden;
-}
-.controls {
-  display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center;
-  padding: 14px 16px; border-bottom: 1px solid var(--line);
-}
-.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-.seg button {
-  font: 600 .92rem var(--f-body); border: 0; background: transparent; color: var(--ink);
-  padding: 7px 14px; cursor: pointer;
-}
-.seg button[aria-pressed="true"] { background: var(--accent); color: var(--card); }
-.ctl { display: flex; align-items: center; gap: 8px; font-size: .92rem; }
-.ctl output { font-family: var(--f-mono); min-width: 4.6ch; }
-input[type="range"] { accent-color: var(--accent); width: 130px; }
-input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px; }
-.btn {
-  font: 600 .95rem var(--f-body); border-radius: 8px; padding: 8px 16px; cursor: pointer;
-  border: 1px solid var(--accent); background: var(--accent); color: var(--card);
-}
-.btn.ghost { background: transparent; color: var(--accent); }
-.btn:focus-visible, .seg button:focus-visible, input:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
-.btns { display: flex; gap: 8px; margin-left: auto; }
-@media (max-width: 600px) { .btns { margin-left: 0; } }
-#stage { display: block; width: 100%; height: 440px; }
-.sim-foot { padding: 12px 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
-
-/* Table */
-.table-tools { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
-.hfield { display: flex; align-items: center; gap: 8px; font-weight: 600; }
-.hfield input { width: 5.5em; }
-.scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
-table { border-collapse: collapse; width: 100%; min-width: 780px; font-size: .93rem; }
-th, td { border-bottom: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: middle; }
-thead th { font-family: var(--f-mono); font-size: .76rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; background: var(--accent-soft); }
-tbody tr:last-child td { border-bottom: 0; }
-td.cond { font-family: var(--f-display); font-weight: 600; border-right: 1px solid var(--line); width: 110px; }
-td.num, th.num { text-align: right; font-family: var(--f-mono); font-variant-numeric: tabular-nums; }
-td.avg { font-weight: 600; color: var(--accent); }
-.obj { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
-.obj canvas { width: 22px; height: 22px; }
-.tin {
-  width: 4.6em; font: .93rem var(--f-mono); text-align: right; color: var(--ink);
-  background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: 5px 6px;
-  font-variant-numeric: tabular-nums;
-}
-.nin {
-  width: 100%; min-width: 210px; font: 1.15rem var(--f-hand); color: var(--accent);
-  background: transparent; border: 0; border-bottom: 1px dashed var(--line); padding: 2px 2px;
-}
-.note { color: var(--muted); font-size: .92rem; }
-.t0 { font-family: var(--f-mono); font-size: .92rem; }
-#copyMsg { font-size: .9rem; color: var(--muted); }
-
-/* Chart */
-.chart-box { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 12px; }
-.legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: .9rem; }
-.legend span { display: inline-flex; align-items: center; gap: 6px; }
-.legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
-#chart { width: 100%; height: auto; display: block; }
-#summary { font-size: 1rem; }
-
-/* Observations */
-.obs { display: grid; gap: 14px; }
-.obs-item { display: grid; grid-template-columns: 120px 1fr; gap: 6px 18px; padding-top: 14px; border-top: 1px solid var(--line); }
-.obs-item > * { min-width: 0; }
-.obs-item .tag { font-family: var(--f-mono); font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--margin); padding-top: 4px; }
-@media (max-width: 560px) { .obs-item { grid-template-columns: 1fr; } }
-.conclusion {
-  border: 2px solid var(--accent); border-radius: 12px; padding: 20px 22px; background: var(--card);
-  display: grid; gap: 10px;
-}
-footer { color: var(--muted); font-size: .88rem; }
-
-@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Literata:opsz,wght@7..72,400;7..72,600&family=JetBrains+Mono:wght@400;600;700&family=Caveat:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<nav class="topnav" aria-label="Temat">
+  <div class="topnav-in">
+    <span class="brand">Laboratori i Fizikës</span>
+    <a href="#renia-e-lire">Rënia e lirë</a>
+    <a href="#lavjerresi">Lavjerrësi</a>
+    <a href="#stafeta">Stafeta</a>
+    <a href="#levizja-drejtvizore">Lëvizja drejtvizore</a>
+  </div>
+</nav>
+
 <main class="page">
-  <header class="sheet">
+  <header class="intro">
     <div class="topline">
-      <span class="eyebrow">Detyrë laboratori · Fizikë · Mekanika</span>
+      <span class="eyebrow">Detyra laboratori · Fizikë · Mekanika</span>
       <span class="author">Punoi: <b>Dion Durma</b></span>
     </div>
-    <h1>Rënia e lirë</h1>
-    <p class="lead">Hedhim nga e njëjta lartësi tre objekte: një pupël, një zar dhe një tapë vere. Fillimisht i hedhim veç e veç, pastaj secilin të vendosur mbi një fletore. Matim kohën e rënies dhe shohim si ndikon ajri.</p>
-    <div class="hero-objs">
-      <span class="chip"><canvas data-icon="pupla" width="56" height="56"></canvas>Pupla</span>
-      <span class="chip"><canvas data-icon="zari" width="56" height="56"></canvas>Zari</span>
-      <span class="chip"><canvas data-icon="tapa" width="56" height="56"></canvas>Tapa e verës</span>
-      <span class="chip"><canvas data-icon="fletore" width="56" height="56"></canvas>Fletorja</span>
+    <h1>Laboratori i Fizikës</h1>
+    <p class="lead">Katër eksperimente nga mekanika. Secila temë ka teorinë, mjetet, ecurinë e punës, një simulim ku mund ta provosh vetë, tabelën e matjeve me grafik, vëzhgimet dhe një test të shkurtër.</p>
+    <div class="cards">
+      <a class="card" href="#renia-e-lire"><canvas data-icon="pupla" width="96" height="96"></canvas><b>Rënia e lirë</b><span>Pupla, zari dhe tapa e verës, veç e veç dhe mbi fletore.</span><code>t = √(2h/g)</code></a>
+      <a class="card" href="#lavjerresi"><canvas data-icon="lavjerres" width="96" height="96"></canvas><b>Lavjerrësi</b><span>Si varet perioda nga gjatësia, masa dhe këndi.</span><code>T = 2π√(L/g)</code></a>
+      <a class="card" href="#stafeta"><canvas data-icon="stafeta" width="96" height="96"></canvas><b>Stafeta</b><span>Shpejtësia e çdo vrapuesi dhe shpejtësia mesatare e ekipit.</span><code>v = d / t</code></a>
+      <a class="card" href="#levizja-drejtvizore"><canvas data-icon="makina" width="96" height="96"></canvas><b>Lëvizja drejtvizore</b><span>Lëvizja e njëtrajtshme dhe ajo e përshpejtuar.</span><code>x = v₀t + at²/2</code></a>
     </div>
   </header>
 
-  <section>
-    <div class="sec-head"><span class="eyebrow">Qëllimi dhe teoria</span><h2>Çfarë duam të zbulojmë</h2></div>
-    <div class="two">
-      <div class="prose">
-        <p><b>Qëllimi:</b> të krahasojmë kohën e rënies së tre objekteve me masë dhe formë të ndryshme dhe të kuptojmë rolin e rezistencës së ajrit.</p>
-        <p><b>Rënia e lirë</b> është lëvizja e një trupi vetëm nën veprimin e forcës së rëndesës. Në boshllëk (pa ajër) <span class="hl">të gjithë trupat bien me të njëjtin nxitim g</span>, pavarësisht masës së tyre.</p>
-        <p>Në ajër, çdo trup ndesh edhe <b>rezistencën e ajrit</b>, e cila vepron në kahun e kundërt me lëvizjen. Për trupat e vegjël dhe të dendur si zari ajo është shumë e vogël. Për trupat e lehtë me sipërfaqe të madhe si pupla, ajo është pothuajse sa pesha e tyre.</p>
-      </div>
-      <div class="formula">
-        <span class="eyebrow">Formulat</span>
-        <span class="big">h = g·t² / 2</span>
-        <span class="big">t = √(2h / g)</span>
-        <small>g ≈ 9,81 m/s² · h lartësia në metra · t koha në sekonda</small>
-        <span class="hand">p.sh. h = 1,5 m → t ≈ 0,55 s</span>
+  <!-- ===================== TEMA 1: RËNIA E LIRË ===================== -->
+  <article class="topic" id="renia-e-lire">
+    <div class="topic-head">
+      <span class="eyebrow">Tema 1</span>
+      <h2 class="topic-title">Rënia e lirë</h2>
+      <p class="lead">Hedhim nga e njëjta lartësi tre objekte: një pupël, një zar dhe një tapë vere. Fillimisht i hedhim veç e veç, pastaj secilin të vendosur mbi një fletore. Matim kohën e rënies dhe shohim si ndikon ajri.</p>
+      <div class="chips">
+        <span class="chip"><canvas data-icon="pupla" width="56" height="56"></canvas>Pupla</span>
+        <span class="chip"><canvas data-icon="zari" width="56" height="56"></canvas>Zari</span>
+        <span class="chip"><canvas data-icon="tapa" width="56" height="56"></canvas>Tapa e verës</span>
+        <span class="chip"><canvas data-icon="fletore" width="56" height="56"></canvas>Fletorja</span>
       </div>
     </div>
-  </section>
 
-  <section>
-    <div class="sec-head"><span class="eyebrow">Mjetet</span><h2>Çfarë na duhet</h2></div>
-    <ul class="tools">
-      <li><b>Pupla</b>, e lehtë, me sipërfaqe të madhe</li>
-      <li><b>Zari</b>, i vogël dhe i rëndë</li>
-      <li><b>Tapa e verës</b>, e lehtë, me formë cilindri</li>
-      <li><b>Fletore</b> me kapak të fortë</li>
-      <li><b>Kronometër</b> ose telefon</li>
-      <li><b>Metër shirit</b> për lartësinë</li>
-    </ul>
-  </section>
-
-  <section>
-    <div class="sec-head"><span class="eyebrow">Ecuria e punës</span><h2>Si e kryejmë eksperimentin</h2></div>
-    <ol class="steps">
-      <li>Mat lartësinë <b>h</b> nga e cila do të hedhësh objektet (p.sh. 1,5 m) dhe shënoje. Lartësia mbetet <b>e njëjtë për të gjitha hedhjet</b>.</li>
-      <li>Mbaj objektin në lartësinë h dhe lëshoje pa i dhënë shtytje. Një shok nis kronometrin në çastin e lëshimit dhe e ndal kur objekti prek dyshemenë.</li>
-      <li>Hidh <b>veç e veç</b> puplën, zarin dhe tapën. Përsërit çdo hedhje 3 herë.</li>
-      <li>Vendos secilin objekt <b>mbi fletore</b>, mbaje fletoren horizontalisht në të njëjtën lartësi dhe lëshoje. Mat kohën deri sa fletorja të prekë dyshemenë. Përsërit 3 herë.</li>
-      <li>Shëno matjet në tabelë, gjej kohën mesatare dhe krahaso rezultatet.</li>
-    </ol>
-  </section>
-
-  <section>
-    <div class="sec-head"><span class="eyebrow">Simulimi</span><h2>Shiko si bien</h2>
-      <p class="note">Objektet tregohen krah për krah që t'i krahasosh, edhe pse në eksperiment i hedh një nga një. Simulimi përdor vlera të përafërta të rezistencës së ajrit.</p>
-    </div>
-    <div class="sim">
-      <div class="controls">
-        <div class="seg" role="group" aria-label="Kushti">
-          <button type="button" id="modeVec" aria-pressed="true">Veç e veç</button>
-          <button type="button" id="modeFl" aria-pressed="false">Mbi fletore</button>
+    <section>
+      <div class="sec-head"><span class="eyebrow">Qëllimi dhe teoria</span><h3>Çfarë duam të zbulojmë</h3></div>
+      <div class="two">
+        <div class="prose">
+          <p><b>Qëllimi:</b> të krahasojmë kohën e rënies së tre objekteve me masë dhe formë të ndryshme dhe të kuptojmë rolin e rezistencës së ajrit.</p>
+          <p><b>Rënia e lirë</b> është lëvizja e një trupi vetëm nën veprimin e forcës së rëndesës. Në boshllëk (pa ajër) <span class="hl">të gjithë trupat bien me të njëjtin nxitim g</span>, pavarësisht masës së tyre.</p>
+          <p>Në ajër, çdo trup ndesh edhe <b>rezistencën e ajrit</b>, e cila vepron në kahun e kundërt me lëvizjen. Për trupat e vegjël dhe të dendur si zari ajo është shumë e vogël. Për trupat e lehtë me sipërfaqe të madhe si pupla, ajo është pothuajse sa pesha e tyre.</p>
         </div>
-        <label class="ctl" for="hRange">Lartësia h <input type="range" id="hRange" min="0.5" max="3" step="0.1" value="1.5"><output id="hOut">1,5 m</output></label>
-        <label class="ctl" for="slow"><input type="checkbox" id="slow"> Ngadalë (×¼)</label>
-        <div class="btns">
-          <button type="button" class="btn" id="drop">Hidh</button>
-          <button type="button" class="btn ghost" id="reset">Rivendos</button>
+        <div class="formula">
+          <span class="eyebrow">Formulat</span>
+          <span class="big">h = g·t² / 2</span>
+          <span class="big">t = √(2h / g)</span>
+          <small>g ≈ 9,81 m/s² · h lartësia në metra · t koha në sekonda</small>
+          <span class="hand">p.sh. h = 1,5 m → t ≈ 0,55 s</span>
         </div>
       </div>
-      <canvas id="stage" aria-label="Simulimi i rënies së puplës, zarit dhe tapës"></canvas>
-      <div class="sim-foot" id="simFoot">Shtyp <b>Hidh</b> për të lëshuar objektet.</div>
-    </div>
-  </section>
+    </section>
 
-  <section>
-    <div class="sec-head"><span class="eyebrow">Matjet</span><h2>Tabela e matjeve</h2>
-      <p class="note">Vlerat e mbushura janë <b>shembull</b>. Shkruaj matjet e tua në vend të tyre: mesatarja dhe grafiku llogariten vetë, dhe tabela ruhet në këtë shfletues.</p>
-    </div>
-    <div class="table-tools">
-      <label class="hfield" for="hTable">Lartësia h = <input class="tin" id="hTable" value="1,5" inputmode="decimal"> m</label>
-      <span class="t0" id="t0"></span>
-    </div>
-    <div class="scroll">
-      <table id="tbl">
-        <thead>
-          <tr>
-            <th>Kushti</th><th>Objekti</th>
-            <th class="num">t₁ (s)</th><th class="num">t₂ (s)</th><th class="num">t₃ (s)</th>
-            <th class="num">t mesatare (s)</th><th class="num">g = 2h/t² (m/s²)</th>
-            <th>Çfarë vërehet</th>
-          </tr>
-        </thead>
-        <tbody id="tbody"></tbody>
-      </table>
-    </div>
-    <div class="table-tools">
-      <button type="button" class="btn" id="copyBtn">Kopjo tabelën</button>
-      <button type="button" class="btn ghost" id="sampleBtn">Rivendos shembullin</button>
-      <button type="button" class="btn ghost" id="clearBtn">Pastro kohët</button>
-      <span id="copyMsg" role="status"></span>
-    </div>
-    <textarea id="copyFallback" hidden readonly style="width:100%;height:120px;font:12px var(--f-mono)"></textarea>
-  </section>
+    <section>
+      <div class="sec-head"><span class="eyebrow">Mjetet</span><h3>Çfarë na duhet</h3></div>
+      <ul class="tools">
+        <li><b>Pupla</b>, e lehtë, me sipërfaqe të madhe</li>
+        <li><b>Zari</b>, i vogël dhe i rëndë</li>
+        <li><b>Tapa e verës</b>, e lehtë, me formë cilindri</li>
+        <li><b>Fletore</b> me kapak të fortë</li>
+        <li><b>Kronometër</b> ose telefon</li>
+        <li><b>Metër shirit</b> për lartësinë</li>
+      </ul>
+    </section>
 
-  <section>
-    <div class="sec-head"><span class="eyebrow">Grafiku</span><h2>Krahasimi i kohëve mesatare</h2></div>
-    <div class="chart-box">
-      <div class="legend">
-        <span><i style="background:var(--accent)"></i>Veç e veç</span>
-        <span><i style="background:var(--series2)"></i>Mbi fletore</span>
+    <section>
+      <div class="sec-head"><span class="eyebrow">Ecuria e punës</span><h3>Si e kryejmë eksperimentin</h3></div>
+      <ol class="steps">
+        <li>Mat lartësinë <b>h</b> nga e cila do të hedhësh objektet (p.sh. 1,5 m) dhe shënoje. Lartësia mbetet <b>e njëjtë për të gjitha hedhjet</b>.</li>
+        <li>Mbaj objektin në lartësinë h dhe lëshoje pa i dhënë shtytje. Një shok nis kronometrin në çastin e lëshimit dhe e ndal kur objekti prek dyshemenë.</li>
+        <li>Hidh <b>veç e veç</b> puplën, zarin dhe tapën. Përsërit çdo hedhje 3 herë.</li>
+        <li>Vendos secilin objekt <b>mbi fletore</b>, mbaje fletoren horizontalisht në të njëjtën lartësi dhe lëshoje. Mat kohën deri sa fletorja të prekë dyshemenë. Përsërit 3 herë.</li>
+        <li>Shëno matjet në tabelë, gjej kohën mesatare dhe krahaso rezultatet.</li>
+      </ol>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="eyebrow">Simulimi</span><h3>Provoje vetë: si bien</h3>
+        <p class="note">Objektet tregohen krah për krah që t'i krahasosh, edhe pse në eksperiment i hedh një nga një. Simulimi përdor vlera të përafërta të rezistencës së ajrit.</p>
       </div>
-      <svg id="chart" viewBox="0 0 640 300" role="img" aria-label="Grafiku i kohëve mesatare të rënies"></svg>
-      <p id="summary" class="hand"></p>
-    </div>
-  </section>
+      <div class="sim">
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Kushti">
+            <button type="button" id="rl-m-vec" aria-pressed="true">Veç e veç</button>
+            <button type="button" id="rl-m-fl" aria-pressed="false">Mbi fletore</button>
+          </div>
+          <label class="ctl" for="rl-h">Lartësia h <input type="range" id="rl-h" min="0.5" max="3" step="0.1" value="1.5"><output id="rl-h-out">1,5 m</output></label>
+          <label class="ctl" for="rl-slow"><input type="checkbox" id="rl-slow"> Ngadalë (×¼)</label>
+          <div class="btns">
+            <button type="button" class="btn" id="rl-drop">Hidh</button>
+            <button type="button" class="btn ghost" id="rl-reset">Rivendos</button>
+          </div>
+        </div>
+        <canvas class="stage" id="rl-stage" aria-label="Simulimi i rënies së puplës, zarit dhe tapës"></canvas>
+        <div class="sim-foot" id="rl-foot">Shtyp <b>Hidh</b> për të lëshuar objektet.</div>
+      </div>
+    </section>
 
-  <section>
-    <div class="sec-head"><span class="eyebrow">Vëzhgimet</span><h2>Çfarë vërehet</h2></div>
-    <div class="obs">
-      <div class="obs-item"><span class="tag">Veç e veç</span>
-        <p><b>Zari dhe tapa</b> bien pothuajse njëkohësisht, rreth 0,55–0,6 s nga 1,5 m, shumë afër kohës teorike. Tapa vonon pak, sepse është më e lehtë dhe ka sipërfaqe më të madhe në krahasim me masën e saj.</p></div>
-      <div class="obs-item"><span class="tag">Pupla</span>
-        <p><b>Pupla</b> bie shumë më ngadalë (2–3 s). Ajo lëkundet anash, rrotullohet dhe rrallë bie në të njëjtin vend. Rezistenca e ajrit bëhet shpejt e barabartë me peshën e saj, prandaj pupla lëviz me një shpejtësi të vogël pothuajse konstante, që quhet <span class="hl">shpejtësia kufi</span>.</p></div>
-      <div class="obs-item"><span class="tag">Mbi fletore</span>
-        <p>Kur objektet vendosen mbi fletore, <b>të tre bien bashkë me fletoren</b> dhe arrijnë në dysheme pothuajse në të njëjtën kohë, rreth 0,6 s. Pupla nuk ngrihet nga fletorja.</p></div>
-      <div class="obs-item"><span class="tag">Pse?</span>
-        <p>Fletorja është e rëndë dhe e shtyn ajrin para vetes. Objekti që ndodhet mbi të nuk ndesh rrymë ajri, kështu që mbi të vepron vetëm pesha. Prandaj pupla, zari dhe tapa bien njëlloj, si në boshllëk.</p></div>
-      <div class="obs-item"><span class="tag">Vlera e g</span>
-        <p>Kur llogarisim g = 2h/t², për zarin del afër 9,8 m/s², ndërsa për puplën veç e veç del më pak se 1 m/s². Kjo tregon se formula e rënies së lirë vlen vetëm kur rezistenca e ajrit është e papërfillshme.</p></div>
-    </div>
-    <div class="conclusion">
-      <span class="eyebrow">Përfundimi</span>
-      <p>Koha e rënies <b>nuk varet nga masa</b> e trupit, por nga sa shumë e pengon ajri. Kur rezistenca e ajrit mënjanohet, si në boshllëk ose kur objekti mbrohet nga fletorja, të gjithë trupat bien me të njëjtin nxitim g.</p>
-      <p>Këtë e tregoi edhe astronauti David Scott në Hënë në vitin 1971 (Apollo 15): ai lëshoi njëkohësisht një çekiç dhe një pupël, dhe të dyja ranë në tokë në të njëjtin çast.</p>
-    </div>
-  </section>
+    <section>
+      <div class="sec-head"><span class="eyebrow">Matjet</span><h3>Tabela e matjeve</h3>
+        <p class="note">Vlerat e mbushura janë <b>shembull</b>. Shkruaj matjet e tua në vend të tyre: mesatarja dhe grafiku llogariten vetë, dhe tabela ruhet në këtë shfletues.</p>
+      </div>
+      <div class="table-tools">
+        <label class="hfield" for="rl-htable">Lartësia h = <input class="tin" id="rl-htable" value="1,5" inputmode="decimal"> m</label>
+        <span class="t0" id="rl-t0"></span>
+      </div>
+      <div class="scroll">
+        <table id="rl-table">
+          <thead>
+            <tr>
+              <th>Kushti</th><th>Objekti</th>
+              <th class="num">t₁ (s)</th><th class="num">t₂ (s)</th><th class="num">t₃ (s)</th>
+              <th class="num">t mesatare (s)</th><th class="num">g = 2h/t² (m/s²)</th>
+              <th>Çfarë vërehet</th>
+            </tr>
+          </thead>
+          <tbody id="rl-tbody"></tbody>
+        </table>
+      </div>
+      <div class="table-tools">
+        <button type="button" class="btn" id="rl-copy">Kopjo tabelën</button>
+        <button type="button" class="btn ghost" id="rl-sample">Rivendos shembullin</button>
+        <button type="button" class="btn ghost" id="rl-clear">Pastro kohët</button>
+        <span class="msg" id="rl-msg" role="status"></span>
+      </div>
+      <textarea class="fb" id="rl-fb" hidden readonly aria-label="Teksti i tabelës për kopjim"></textarea>
+    </section>
 
-  <footer>Detyrë laboratori në fizikë · Tema: Rënia e lirë · Punoi: Dion Durma</footer>
+    <section>
+      <div class="sec-head"><span class="eyebrow">Grafiku</span><h3>Krahasimi i kohëve mesatare</h3></div>
+      <div class="chart-box">
+        <div class="legend">
+          <span><i style="background:var(--accent)"></i>Veç e veç</span>
+          <span><i style="background:var(--series2)"></i>Mbi fletore</span>
+        </div>
+        <svg class="chart" id="rl-chart" viewBox="0 0 640 300" role="img" aria-label="Grafiku i kohëve mesatare të rënies"></svg>
+        <p id="rl-summary" class="hand"></p>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="eyebrow">Vëzhgimet</span><h3>Çfarë vërehet</h3></div>
+      <div class="obs">
+        <div class="obs-item"><span class="tag">Veç e veç</span>
+          <p><b>Zari dhe tapa</b> bien pothuajse njëkohësisht, rreth 0,55–0,6 s nga 1,5 m, shumë afër kohës teorike. Tapa vonon pak, sepse është më e lehtë dhe ka sipërfaqe më të madhe në krahasim me masën e saj.</p></div>
+        <div class="obs-item"><span class="tag">Pupla</span>
+          <p><b>Pupla</b> bie shumë më ngadalë (2–3 s). Ajo lëkundet anash, rrotullohet dhe rrallë bie në të njëjtin vend. Rezistenca e ajrit bëhet shpejt e barabartë me peshën e saj, prandaj pupla lëviz me një shpejtësi të vogël pothuajse konstante, që quhet <span class="hl">shpejtësia kufi</span>.</p></div>
+        <div class="obs-item"><span class="tag">Mbi fletore</span>
+          <p>Kur objektet vendosen mbi fletore, <b>të tre bien bashkë me fletoren</b> dhe arrijnë në dysheme pothuajse në të njëjtën kohë, rreth 0,6 s. Pupla nuk ngrihet nga fletorja.</p></div>
+        <div class="obs-item"><span class="tag">Pse?</span>
+          <p>Fletorja është e rëndë dhe e shtyn ajrin para vetes. Objekti që ndodhet mbi të nuk ndesh rrymë ajri, kështu që mbi të vepron vetëm pesha. Prandaj pupla, zari dhe tapa bien njëlloj, si në boshllëk.</p></div>
+        <div class="obs-item"><span class="tag">Vlera e g</span>
+          <p>Kur llogarisim g = 2h/t², për zarin del afër 9,8 m/s², ndërsa për puplën veç e veç del më pak se 1 m/s². Kjo tregon se formula e rënies së lirë vlen vetëm kur rezistenca e ajrit është e papërfillshme.</p></div>
+      </div>
+      <div class="conclusion">
+        <span class="eyebrow">Përfundimi</span>
+        <p>Koha e rënies <b>nuk varet nga masa</b> e trupit, por nga sa shumë e pengon ajri. Kur rezistenca e ajrit mënjanohet, si në boshllëk ose kur objekti mbrohet nga fletorja, të gjithë trupat bien me të njëjtin nxitim g.</p>
+        <p>Këtë e tregoi edhe astronauti David Scott në Hënë në vitin 1971 (Apollo 15): ai lëshoi njëkohësisht një çekiç dhe një pupël, dhe të dyja ranë në tokë në të njëjtin çast.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="eyebrow">Provo veten</span><h3>Test i shkurtër</h3></div>
+      <div class="quiz" data-quiz>
+        <div class="q">
+          <p class="q-text">1. Në boshllëk (pa ajër) lëshojmë njëkohësisht një pupël dhe një zar. Çfarë ndodh?</p>
+          <div class="opts">
+            <button type="button">Zari bie i pari</button>
+            <button type="button" data-ok>Bien njëkohësisht</button>
+            <button type="button">Pupla bie e para</button>
+          </div>
+          <p class="why" hidden><span class="verdict"></span><span class="exp">Pa ajër nuk ka rezistencë, kështu që të gjithë trupat bien me të njëjtin nxitim g.</span></p>
+        </div>
+        <div class="q">
+          <p class="q-text">2. Pse pupla e vendosur mbi fletore bie po aq shpejt sa fletorja?</p>
+          <div class="opts">
+            <button type="button">Sepse bëhet më e rëndë</button>
+            <button type="button" data-ok>Sepse fletorja e mbron nga rezistenca e ajrit</button>
+            <button type="button">Sepse fletorja e tërheq</button>
+          </div>
+          <p class="why" hidden><span class="verdict"></span><span class="exp">Fletorja shtyn ajrin para vetes, ndaj mbi puplën vepron vetëm pesha.</span></p>
+        </div>
+        <div class="q">
+          <p class="q-text">3. Sa zgjat përafërsisht rënia nga 1,5 m pa rezistencë ajri?</p>
+          <div class="opts">
+            <button type="button">0,15 s</button>
+            <button type="button" data-ok>0,55 s</button>
+            <button type="button">1,5 s</button>
+          </div>
+          <p class="why" hidden><span class="verdict"></span><span class="exp">t = √(2 · 1,5 / 9,81) ≈ 0,55 s.</span></p>
+        </div>
+        <div class="quiz-bar"><button type="button" class="btn ghost quiz-reset">Fillo nga e para</button><span class="quiz-score" role="status"></span></div>
+      </div>
+    </section>
+  </article>
+
+  <!-- ===================== TEMA 2: LAVJERRËSI ===================== -->
+  <article class="topic" id="lavjerresi">
+    <div class="topic-head">
+      <span class="eyebrow">Tema 2</span>
+      <h2 class="topic-title">Lavjerrësi</h2>
+      <p class="lead">Një top i vogël i varur në një fije lëkundet majtas e djathtas. Matim sa zgjat një lëkundje e plotë, ndryshojmë gjatësinë e fijes, masën e topit dhe këndin, dhe shohim nga cila varet perioda.</p>
+    </div>
+
+    <section>
+      <div class="sec-head"><span class="eyebrow">Qëllimi dhe teoria</span><h3>Çfarë duam të zbulojmë</h3></div>
+      <div class="two">
+        <div class="prose">
+          <p><b>Qëllimi:</b> të gjejmë si varet perioda e lavjerrësit nga gjatësia e fijes, masa e topit dhe këndi i shmangies, dhe të llogarisim nxitimin e rëndesës g.</p>
+          <p><b>Lavjerrësi matematik</b> është një trup i vogël i varur në një fije të lehtë që nuk zgjatet. Kur e shmangim nga pozicioni i ekuilibrit dhe e lëshojmë, ai kryen lëkundje.</p>
+          <p><b>Perioda T</b> është koha e një lëkundjeje të plotë: nga një skaj, te skaji tjetër dhe përsëri në vendin e nisjes. Për kënde të vogla (nën 15°) <span class="hl">perioda varet vetëm nga gjatësia L dhe nga g</span>, jo nga masa dhe jo nga këndi.</p>
+        </div>
+        <div class="formula">
+          <span class="eyebrow">Formulat</span>
+          <span class="big">T = 2π√(L / g)</span>
+          <span class="big">g = 4π²L / T²</span>
+          <small>L gjatësia nga pika e varjes deri te qendra e topit · T perioda në sekonda</small>
+          <span class="hand">p.sh. L = 1 m → T ≈ 2,0 s</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="eyebrow">Mjetet</span><h3>Çfarë na duhet</h3></div>
+      <ul class="tools">
+        <li><b>Fije</b> e hollë, rreth 1,2 m</li>
+        <li><b>Topa të vegjël</b> me masa të ndryshme (20 g, 50 g, 100 g)</li>
+        <li><b>Mbajtëse</b> ose një shufër ku lidhet fija</li>
+        <li><b>Kronometër</b> ose telefon</li>
+        <li><b>Metër shirit</b> për gjatësinë</li>
+        <li><b>Raportor</b> për këndin</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="eyebrow">Ecuria e punës</span><h3>Si e kryejmë eksperimentin</h3></div>
+      <ol class="steps">
+        <li>Lidh topin në fije dhe vare në mbajtëse. Mat gjatësinë <b>L</b> nga pika e varjes deri te qendra e topit.</li>
+        <li>Shmange topin me një kënd të vogël (rreth 10°) dhe lëshoje pa e shtyrë.</li>
+        <li>Mat kohën e <b>10 lëkundjeve të plota</b> dhe pjesëtoje me 10. Kështu gabimi i reagimit tonë ndahet në 10 dhe perioda del më e saktë.</li>
+        <li>Përsërit për gjatësi të ndryshme: 0,25 m, 0,50 m, 0,75 m dhe 1,00 m.</li>
+        <li>Me L = 0,50 m ndrysho vetëm <b>masën</b> e topit, pastaj vetëm <b>këndin</b> (p.sh. 30°), dhe mat përsëri.</li>
+      </ol>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="eyebrow">Simulimi</span><h3>Provoje vetë: lëkundjet</h3>
+        <p class="note">Ndrysho gjatësinë, masën dhe këndin. Butoni <b>Mat 10 lëkundje</b> funksionon si kronometri yt, dhe matjen mund ta shtosh direkt në tabelë.</p>
+      </div>
+      <div class="sim">
+        <div class="controls">
+          <label class="ctl" for="lv-len">Gjatësia L <input type="range" id="lv-len" min="0.2" max="2" step="0.05" value="1"><output id="lv-len-out">1,00 m</output></label>
+          <label class="ctl" for="lv-amp">Këndi θ₀ <input type="range" id="lv-amp" min="5" max="60" step="1" value="20"><output id="lv-amp-out">20°</output></label>
+          <label class="ctl" for="lv-mass">Masa
+            <select class="sel" id="lv-mass"><option value="20">20 g</option><option value="50" selected>50 g</option><option value="100">100 g</option></select>
+          </label>
+          <label class="ctl" for="lv-damp"><input type="checkbox" id="lv-damp"> Rezistenca e ajrit</label>
+          <div class="btns">
+            <button type="button" class="btn" id="lv-go">Lësho</button>
+            <button type="button" class="btn" id="lv-count">Mat 10 lëkundje</button>
+            <button type="button" class="btn ghost" id="lv-stop">Ndalo</button>
+          </div>
+        </div>
+        <canvas class="stage" id="lv-stage" aria-label="Simulimi i lavjerrësit"></canvas>
+        <div class="readouts">
+          <div class="ro"><span>T teorike 2π√(L/g)</span><b id="lv-ro-t0">–</b></div>
+          <div class="ro"><span>T e matur</span><b id="lv-ro-t">–</b></div>
+          <div class="ro"><span>Këndi tani</span><b id="lv-ro-ang">–</b></div>
+          <div class="ro"><span>Lëkundje · koha</span><b id="lv-ro-n">–</b></div>
+        </div>
+        <div class="sim-foot"><span id="lv-result">Shtyp <b>Lësho</b> ose <b>Mat 10 lëkundje</b>.</span><button type="button" class="btn ghost" id="lv-add" hidden>Shto në tabelë</button></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="eyebrow">Matjet</span><h3>Tabela e matjeve</h3>
+        <p class="note">Vlerat e mbushura janë <b>shembull</b>. Rreshtat 1–4 ndryshojnë gjatësinë, rreshtat 5–6 masën dhe rreshti 7 këndin. Shkruaj matjet e tua ose shto rreshta nga simulimi.</p>
+      </div>
+      <div class="scroll">
+        <table id="lv-table">
+          <thead>
+            <tr>
+              <th class="num">Nr</th><th class="num">L (m)</th><th class="num">m (g)</th><th class="num">θ₀ (°)</th>
+              <th class="num">t për 10 lëkundje (s)</th><th class="num">T = t/10 (s)</th><th class="num">T² (s²)</th>
+              <th class="num">g = 4π²L/T² (m/s²)</th><th class="nocopy"><span class="note">Fshi</span></th>
+            </tr>
+          </thead>
+          <tbody id="lv-tbody"></tbody>
+        </table>
+      </div>
+      <div class="table-tools">
+        <button type="button" class="btn" id="lv-copy">Kopjo tabelën</button>
+        <button type="button" class="btn ghost" id="lv-addrow">Shto rresht</button>
+        <button type="button" class="btn ghost" id="lv-sample">Rivendos shembullin</button>
+        <span class="msg" id="lv-msg" role="status"></span>
+      </div>
+      <textarea class="fb" id="lv-fb" hidden readonly aria-label="Teksti i tabelës për kopjim"></textarea>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="eyebrow">Grafiku</span><h3>Perioda dhe gjatësia</h3></div>
+      <div class="chart-box">
+        <div class="chart-top">
+          <div class="legend">
+            <span><i style="background:var(--accent)"></i>Matjet nga tabela</span>
+            <span><i class="dash"></i>Teoria</span>
+          </div>
+          <div class="seg" role="group" aria-label="Lloji i grafikut">
+            <button type="button" id="lv-c-t" aria-pressed="true">T – L</button>
+            <button type="button" id="lv-c-t2" aria-pressed="false">T² – L</button>
+          </div>
+        </div>
+        <svg class="chart" id="lv-chart" viewBox="0 0 640 330" role="img" aria-label="Grafiku i periodës kundrejt gjatësisë"></svg>
+        <p id="lv-summary" class="hand"></p>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="eyebrow">Vëzhgimet</span><h3>Çfarë vërehet</h3></div>
+      <div class="obs">
+        <div class="obs-item"><span class="tag">Gjatësia</span>
+          <p>Sa më e gjatë fija, aq më e madhe perioda. Kur gjatësia <b>katërfishohet</b> (nga 0,25 m në 1,00 m), perioda vetëm <b>dyfishohet</b> (nga 1 s në 2 s), sepse T varet nga rrënja katrore e L.</p></div>
+        <div class="obs-item"><span class="tag">Masa</span>
+          <p>Me topa 20 g, 50 g dhe 100 g, perioda del pothuajse e njëjtë. <span class="hl">Perioda nuk varet nga masa</span>, ashtu si në rënien e lirë.</p></div>
+        <div class="obs-item"><span class="tag">Këndi</span>
+          <p>Për kënde të vogla perioda nuk ndryshon. Këtë e vuri re Galileu (izokronizmi). Me 30° perioda del pak më e madhe, rreth 2 %, dhe me 60° rreth 7 %.</p></div>
+        <div class="obs-item"><span class="tag">Ajri</span>
+          <p>Me kalimin e kohës lëkundjet bëhen më të vogla, sepse ajri e frenon topin. Perioda megjithatë mbetet pothuajse e njëjtë.</p></div>
+        <div class="obs-item"><span class="tag">Grafiku</span>
+          <p>Grafiku T² – L është një vijë e drejtë që kalon nga origjina. Kjo tregon se T² është në përpjesëtim të drejtë me L, dhe nga pjerrësia e saj gjejmë g.</p></div>
+      </div>
+      <div class="conclusion">
+        <span class="eyebrow">Përfundimi</span>
+        <p>Perioda e lavjerrësit varet vetëm nga <b>gjatësia e fijes</b> dhe nga <b>nxitimi i rëndesës g</b>: T = 2π√(L/g). Ajo nuk varet nga masa dhe, për kënde të vogla, as nga këndi. Nga matjet tona llogaritëm g ≈ 9,8 m/s², afër vlerës së pranuar.</p>
+        <p>Për këtë arsye lavjerrësi është përdorur për shekuj në orët me lavjerrës.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="eyebrow">Provo veten</span><h3>Test i shkurtër</h3></div>
+      <div class="quiz" data-quiz>
+        <div class="q">
+          <p class="q-text">1. Nëse gjatësia e fijes katërfishohet, perioda…</p>
+          <div class="opts">
+            <button type="button">katërfishohet</button>
+            <button type="button" data-ok>dyfishohet</button>
+            <button type="button">mbetet e njëjtë</button>
+          </div>
+          <p class="why" hidden><span class="verdict"></span><span class="exp">T varet nga √L, dhe √4 = 2.</span></p>
+        </div>
+        <div class="q">
+          <p class="q-text">2. Zëvendësojmë topin 50 g me një 100 g. Çfarë ndodh me periodën?</p>
+          <div class="opts">
+            <button type="button">Zvogëlohet përgjysmë</button>
+            <button type="button">Dyfishohet</button>
+            <button type="button" data-ok>Mbetet e njëjtë</button>
+          </div>
+          <p class="why" hidden><span class="verdict"></span><span class="exp">Në formulën T = 2π√(L/g) nuk ka masë.</span></p>
+        </div>
+        <div class="q">
+          <p class="q-text">3. Pse matim kohën e 10 lëkundjeve dhe jo të një lëkundjeje?</p>
+          <div class="opts">
+            <button type="button" data-ok>Që gabimi i kronometrit të ndahet në 10</button>
+            <button type="button">Sepse lavjerrësi ndalon pas 10 lëkundjesh</button>
+            <button type="button">Sepse ashtu shpejtohet lavjerrësi</button>
+          </div>
+          <p class="why" hidden><span class="verdict"></span><span class="exp">Vonesa jonë në nisjen dhe ndaljen e kronometrit është rreth 0,2 s. E ndarë në 10 lëkundje, bëhet vetëm 0,02 s.</span></p>
+        </div>
+        <div class="quiz-bar"><button type="button" class="btn ghost quiz-reset">Fillo nga e para</button><span class="quiz-score" role="status"></span></div>
+      </div>
+    </section>
+  </article>
+
+  <!-- ===================== TEMA 3: STAFETA ===================== -->
+  <article class="topic" id="stafeta">
+    <div class="topic-head">
+      <span class="eyebrow">Tema 3</span>
+      <h2 class="topic-title">Stafeta</h2>
+      <p class="lead">Katër vrapues përshkojnë me radhë nga një pjesë të distancës dhe ia kalojnë njëri-tjetrit shkopin. Matim kohën e secilit, llogaritim shpejtësinë e çdo vrapuesi dhe shpejtësinë mesatare të të gjithë ekipit.</p>
+    </div>
+
+    <section>
+      <div class="sec-head"><span class="eyebrow">Qëllimi dhe teoria</span><h3>Çfarë duam të zbulojmë</h3></div>
+      <div class="two">
+        <div class="prose">
+          <p><b>Qëllimi:</b> të llogarisim shpejtësinë mesatare të çdo vrapuesi dhe të ekipit, dhe të kuptojmë pse ndërrimi i shkopit me vrap e shkurton kohën.</p>
+          <p><b>Shpejtësia mesatare</b> është raporti i distancës së përshkuar me kohën: v = d / t. Ajo matet në m/s ose km/h. Për të kthyer m/s në km/h shumëzojmë me 3,6.</p>
+          <p>Shpejtësia mesatare e ekipit është <span class="hl">distanca e gjithë garës pjesëtuar me kohën e gjithë garës</span>. Ajo nuk është thjesht mesatarja e katër shpejtësive.</p>
+          <p>Çdo vrapues fillon nga qetësia dhe i duhen disa sekonda që të arrijë shpejtësinë e tij. Prandaj në <b>zonën e ndërrimit</b> vrapuesi tjetër nis të vrapojë para se të marrë shkopin.</p>
+        </div>
+        <div class="formula">
+          <span class="eyebrow">Formulat</span>
+          <span class="big">v = d / t</span>
+          <span class="big">v<sub>ekipi</sub> = Σd / Σt</span>
+          <small>1 m/s = 3,6 km/h · d distanca në metra · t koha në sekonda</small>
+          <span class="hand">p.sh. 200 m në 29,4 s → 6,8 m/s</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="eyebrow">Mjetet</span><h3>Çfarë na duhet</h3></div>
+      <ul class="tools">
+        <li><b>4 vrapues</b> dhe 1 shkop stafete</li>
+        <li><b>4 kronometra</b> ose telefona</li>
+        <li><b>Metër shirit</b> ose pista e shkollës</li>
+        <li><b>Kone</b> ose shkumës për shenjat</li>
+        <li><b>Fletore</b> për shënimet</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="eyebrow">Ecuria e punës</span><h3>Si e kryejmë eksperimentin</h3></div>
+      <ol class="steps">
+        <li>Ndaj distancën në 4 pjesë të barabarta, p.sh. 4 × 50 m, dhe shëno vendet e ndërrimit me kone.</li>
+        <li>Te çdo pikë ndërrimi qëndron një shok me kronometër. Të gjithë i nisin kronometrat në çastin e startit.</li>
+        <li>Çdo kronometrist ndal kronometrin kur shkopi kalon vijën e tij. Kështu dimë kohën kur shkopi arrin në çdo pikë.</li>
+        <li>Koha e çdo vrapuesi del nga diferenca e dy kohëve të njëpasnjëshme. Shëno distancën dhe kohën në tabelë.</li>
+        <li>Përsërit garën me ndërrim <b>nga vendi</b> dhe me ndërrim <b>me vrap</b>, dhe krahaso kohën e ekipit.</li>
+      </ol>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="eyebrow">Simulimi</span><h3>Provoje vetë: gara</h3>
+        <p class="note">Zgjidh shpejtësinë e çdo vrapuesi dhe mënyrën e ndërrimit. Poshtë pistës vizatohet grafiku x–t i shkopit, me ngjyrën e vrapuesit që e mban.</p>
+      </div>
+      <div class="sim">
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Nisja e vrapuesve 2–4">
+            <button type="button" id="st-m-stand" aria-pressed="false">Nisje nga vendi</button>
+            <button type="button" id="st-m-fly" aria-pressed="true">Nisje me vrap</button>
+          </div>
+          <label class="ctl" for="st-d">Çdo vrapues
+            <select class="sel" id="st-d"><option value="25">25 m</option><option value="50" selected>50 m</option><option value="100">100 m</option></select>
+          </label>
+          <label class="ctl" for="st-fast"><input type="checkbox" id="st-fast" checked> Përshpejto (×3)</label>
+          <div class="btns">
+            <button type="button" class="btn" id="st-go">Nis garën</button>
+            <button type="button" class="btn ghost" id="st-reset">Rivendos</button>
+          </div>
+        </div>
+        <div class="speeds">
+          <label class="ctl" for="st-v0"><i style="background:var(--r1)"></i>V1 <input type="range" id="st-v0" min="4" max="9" step="0.1" value="6.8"><output id="st-v0-out">6,8 m/s</output></label>
+          <label class="ctl" for="st-v1"><i style="background:var(--r2)"></i>V2 <input type="range" id="st-v1" min="4" max="9" step="0.1" value="7.4"><output id="st-v1-out">7,4 m/s</output></label>
+          <label class="ctl" for="st-v2"><i style="background:var(--r3)"></i>V3 <input type="range" id="st-v2" min="4" max="9" step="0.1" value="7"><output id="st-v2-out">7,0 m/s</output></label>
+          <label class="ctl" for="st-v3"><i style="background:var(--r4)"></i>V4 <input type="range" id="st-v3" min="4" max="9" step="0.1" value="7.8"><output id="st-v3-out">7,8 m/s</output></label>
+        </div>
+        <canvas class="stage" id="st-stage" aria-label="Simulimi i garës së stafetës"></canvas>
+        <div class="readouts">
+          <div class="ro"><span>Vrapuesi 1</span><b id="st-s0">–</b></div>
+          <div class="ro"><span>Vrapuesi 2</span><b id="st-s1">–</b></div>
+          <div class="ro"><span>Vrapuesi 3</span><b id="st-s2">–</b></div>
+          <div class="ro"><span>Vrapuesi 4</span><b id="st-s3">–</b></div>
+          <div class="ro"><span>Koha e garës</span><b id="st-st">–</b></div>
+        </div>
+        <div class="sim-foot"><span id="st-compare"></span></div>
+        <div class="sim-foot"><span id="st-result">Shtyp <b>Nis garën</b>.</span><button type="button" class="btn ghost" id="st-add" hidden>Vendos kohët në tabelë</button></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="eyebrow">Matjet</span><h3>Tabela e matjeve</h3>
+        <p class="note">Vlerat e mbushura janë <b>shembull</b>. Mund të shkruash edhe emrat e vrapuesve. Rreshti i fundit llogarit vetë të gjithë garën.</p>
+      </div>
+      <div class="scroll">
+        <table id="st-table">
+          <thead>
+            <tr><th class="num">Nr</th><th>Vrapuesi</th><th class="num">Distanca d (m)</th><th class="num">Koha t (s)</th><th class="num">v = d/t (m/s)</th><th class="num">v (km/h)</th></tr>
+          </thead>
+          <tbody id="st-tbody"></tbody>
+          <tfoot>
+            <tr><td></td><td>Ekipi</td><td class="num" id="st-tot-d">–</td><td class="num" id="st-tot-t">–</td><td class="num" id="st-tot-v">–</td><td class="num" id="st-tot-k">–</td></tr>
+          </tfoot>
+        </table>
+      </div>
+      <div class="table-tools">
+        <button type="button" class="btn" id="st-copy">Kopjo tabelën</button>
+        <button type="button" class="btn ghost" id="st-sample">Rivendos shembullin</button>
+        <span class="msg" id="st-msg" role="status"></span>
+      </div>
+      <textarea class="fb" id="st-fb" hidden readonly aria-label="Teksti i tabelës për kopjim"></textarea>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="eyebrow">Grafiku</span><h3>Shpejtësia e çdo vrapuesi</h3></div>
+      <div class="chart-box">
+        <div class="legend">
+          <span><i style="background:var(--r1)"></i>V1</span><span><i style="background:var(--r2)"></i>V2</span>
+          <span><i style="background:var(--r3)"></i>V3</span><span><i style="background:var(--r4)"></i>V4</span>
+          <span><i class="dash"></i>Shpejtësia mesatare e ekipit</span>
+        </div>
+        <svg class="chart" id="st-chart" viewBox="0 0 640 300" role="img" aria-label="Grafiku i shpejtësive të vrapuesve"></svg>
+        <p id="st-summary" class="hand"></p>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="eyebrow">Vëzhgimet</span><h3>Çfarë vërehet</h3></div>
+      <div class="obs">
+        <div class="obs-item"><span class="tag">Vrapuesi 1</span>
+          <p>Vrapuesi i parë zakonisht ka kohën më të madhe, sepse nis nga qetësia dhe i duhen 2–3 s që të arrijë shpejtësinë e plotë.</p></div>
+        <div class="obs-item"><span class="tag">Ndërrimi</span>
+          <p>Kur vrapuesi tjetër nis të vrapojë para se të marrë shkopin, ai e merr shkopin pasi ka arritur shpejtësinë e tij. Në simulim, ekipi fiton rreth 1 s në çdo ndërrim krahasuar me nisjen nga vendi.</p></div>
+        <div class="obs-item"><span class="tag">Mesatarja</span>
+          <p>Shpejtësia mesatare e ekipit del pak më e vogël se mesatarja e thjeshtë e katër shpejtësive. Vrapuesi më i ngadaltë qëndron më gjatë në pistë, prandaj ndikon më shumë në kohën totale.</p></div>
+        <div class="obs-item"><span class="tag">Grafiku x–t</span>
+          <p>Grafiku x–t i shkopit është pothuajse një vijë e drejtë, me pjerrësi pak të ndryshme për çdo vrapues. Pjerrësia më e madhe do të thotë shpejtësi më e madhe. Në fillim vija është e lakuar, sepse vrapuesi i parë përshpejton.</p></div>
+      </div>
+      <div class="conclusion">
+        <span class="eyebrow">Përfundimi</span>
+        <p>Shpejtësia mesatare llogaritet gjithmonë si <b>distanca totale / koha totale</b>. Ekipi fiton jo vetëm me vrapues të shpejtë, por edhe me ndërrime të mira: kur shkopi kalon pa e ndalur lëvizjen, humbet më pak kohë.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="eyebrow">Provo veten</span><h3>Test i shkurtër</h3></div>
+      <div class="quiz" data-quiz>
+        <div class="q">
+          <p class="q-text">1. Një ekip vrapon 200 m në 25 s. Sa është shpejtësia mesatare?</p>
+          <div class="opts">
+            <button type="button">5 m/s</button>
+            <button type="button" data-ok>8 m/s</button>
+            <button type="button">0,125 m/s</button>
+          </div>
+          <p class="why" hidden><span class="verdict"></span><span class="exp">v = 200 m / 25 s = 8 m/s.</span></p>
+        </div>
+        <div class="q">
+          <p class="q-text">2. Sa km/h janë 7 m/s?</p>
+          <div class="opts">
+            <button type="button">1,9 km/h</button>
+            <button type="button">7 km/h</button>
+            <button type="button" data-ok>25,2 km/h</button>
+          </div>
+          <p class="why" hidden><span class="verdict"></span><span class="exp">7 × 3,6 = 25,2 km/h.</span></p>
+        </div>
+        <div class="q">
+          <p class="q-text">3. Pse vrapuesi tjetër nis të vrapojë para se të marrë shkopin?</p>
+          <div class="opts">
+            <button type="button" data-ok>Që ta marrë shkopin kur ka arritur shpejtësinë e tij</button>
+            <button type="button">Sepse kështu e kërkon vetëm rregullorja</button>
+            <button type="button">Që të lodhet më pak</button>
+          </div>
+          <p class="why" hidden><span class="verdict"></span><span class="exp">Përshpejtimi nga qetësia kërkon kohë. Nëse ndodh para ndërrimit, shkopi nuk ngadalësohet.</span></p>
+        </div>
+        <div class="quiz-bar"><button type="button" class="btn ghost quiz-reset">Fillo nga e para</button><span class="quiz-score" role="status"></span></div>
+      </div>
+    </section>
+  </article>
+
+  <!-- ===================== TEMA 4: LËVIZJA DREJTVIZORE ===================== -->
+  <article class="topic" id="levizja-drejtvizore">
+    <div class="topic-head">
+      <span class="eyebrow">Tema 4</span>
+      <h2 class="topic-title">Lëvizja drejtvizore</h2>
+      <p class="lead">Një makinë lodër që lëviz me shpejtësi të njëjtë dhe një top që rrokulliset në një dërrasë të pjerrët. Matim kohën kur kalojnë në shenja të caktuara dhe dallojmë lëvizjen e njëtrajtshme nga lëvizja e përshpejtuar.</p>
+    </div>
+
+    <section>
+      <div class="sec-head"><span class="eyebrow">Qëllimi dhe teoria</span><h3>Çfarë duam të zbulojmë</h3></div>
+      <div class="two">
+        <div class="prose">
+          <p><b>Qëllimi:</b> të dallojmë lëvizjen drejtvizore të njëtrajtshme nga lëvizja drejtvizore njëtrajtësisht e përshpejtuar, me ndihmën e matjeve dhe grafikëve.</p>
+          <p><b>Lëvizja drejtvizore e njëtrajtshme:</b> trupi lëviz në vijë të drejtë dhe <span class="hl">përshkon distanca të barabarta në kohë të barabarta</span>. Shpejtësia është konstante: x = v·t.</p>
+          <p><b>Lëvizja njëtrajtësisht e përshpejtuar:</b> shpejtësia rritet me të njëjtën sasi çdo sekondë. Nxitimi a është konstant: v = v₀ + a·t dhe x = v₀·t + a·t²/2. Nëse trupi nis nga qetësia, x = a·t²/2.</p>
+        </div>
+        <div class="formula">
+          <span class="eyebrow">Formulat</span>
+          <span class="big">x = v · t</span>
+          <span class="big">x = v₀t + at²/2</span>
+          <span class="big">v = v₀ + a·t</span>
+          <small>Nga qetësia: a = 2x / t² dhe v = 2x / t</small>
+          <span class="hand">në 1 s, 2 s, 3 s → rrugët 1 : 4 : 9</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="eyebrow">Mjetet</span><h3>Çfarë na duhet</h3></div>
+      <ul class="tools">
+        <li><b>Makinë lodër</b> me bateri</li>
+        <li><b>Top</b> ose bilë</li>
+        <li><b>Dërrasë</b> rreth 1,2 m dhe disa libra për pjerrësinë</li>
+        <li><b>Metër shirit</b></li>
+        <li><b>Shirit ngjitës</b> për shenjat</li>
+        <li><b>Kronometër</b> ose telefon (mundësisht video)</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="eyebrow">Ecuria e punës</span><h3>Si e kryejmë eksperimentin</h3></div>
+      <ol class="steps">
+        <li>Në dysheme vendos shenja me shirit çdo 0,5 m, deri në 2 m.</li>
+        <li>Ndize makinën pak para shenjës 0 që ajo të ketë arritur shpejtësinë e saj. Nis kronometrin kur kalon shenjën 0 dhe shëno kohën te çdo shenjë. Më lehtë është ta filmosh me telefon dhe të lexosh kohët nga video.</li>
+        <li>Vendos dërrasën mbi disa libra që të krijohet një pjerrësi e vogël. Shëno shenja çdo 0,25 m, deri në 1 m.</li>
+        <li>Lësho topin nga qetësia në krye të dërrasës dhe mat kohën deri te çdo shenjë. Përsërit disa herë dhe merr mesataren.</li>
+        <li>Shëno matjet në dy tabelat dhe vizato grafikët x–t.</li>
+      </ol>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="eyebrow">Simulimi</span><h3>Provoje vetë: makina në pistë</h3>
+        <p class="note">Katër porta matin kohën te 0,5 m, 1 m, 1,5 m dhe 2 m. Pikat e zbehta tregojnë ku ishte makina çdo 0,5 s: në lëvizjen e njëtrajtshme janë në largësi të barabarta, në atë të përshpejtuar largohen gjithnjë e më shumë.</p>
+      </div>
+      <div class="sim">
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Lloji i lëvizjes">
+            <button type="button" id="ld-m-u" aria-pressed="true">E njëtrajtshme</button>
+            <button type="button" id="ld-m-a" aria-pressed="false">E përshpejtuar</button>
+          </div>
+          <label class="ctl" for="ld-v" id="ld-vwrap">Shpejtësia v <input type="range" id="ld-v" min="0.2" max="2" step="0.05" value="0.5"><output id="ld-v-out">0,50 m/s</output></label>
+          <label class="ctl" for="ld-v0" id="ld-v0wrap" hidden>v₀ <input type="range" id="ld-v0" min="0" max="1" step="0.05" value="0"><output id="ld-v0-out">0,00 m/s</output></label>
+          <label class="ctl" for="ld-a" id="ld-awrap" hidden>Nxitimi a <input type="range" id="ld-a" min="0.1" max="1.5" step="0.05" value="0.4"><output id="ld-a-out">0,40 m/s²</output></label>
+          <div class="btns">
+            <button type="button" class="btn" id="ld-go">Nis</button>
+            <button type="button" class="btn ghost" id="ld-reset">Rivendos</button>
+          </div>
+        </div>
+        <canvas class="stage" id="ld-stage" aria-label="Simulimi i lëvizjes drejtvizore"></canvas>
+        <div class="readouts">
+          <div class="ro"><span>Koha t</span><b id="ld-ro-t">–</b></div>
+          <div class="ro"><span>Pozicioni x</span><b id="ld-ro-x">–</b></div>
+          <div class="ro"><span>Shpejtësia v</span><b id="ld-ro-v">–</b></div>
+          <div class="ro"><span>Nxitimi a</span><b id="ld-ro-a">–</b></div>
+        </div>
+        <div class="sim-foot"><span id="ld-result">Shtyp <b>Nis</b>. Portat regjistrojnë kur kalon makina.</span><button type="button" class="btn ghost" id="ld-add" hidden>Vendos matjet në tabelë</button></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="eyebrow">Matjet</span><h3>Tabelat e matjeve</h3>
+        <p class="note">Vlerat e mbushura janë <b>shembull</b>. Formulat e tabelës së dytë vlejnë kur topi niset nga qetësia.</p>
+      </div>
+      <div class="tables2">
+        <div class="scroll">
+          <table id="ld-tu">
+            <caption>A. Lëvizja e njëtrajtshme (makina lodër)</caption>
+            <thead><tr><th class="num">Nr</th><th class="num">x (m)</th><th class="num">t (s)</th><th class="num">v = x/t (m/s)</th><th class="nocopy"><span class="note">Fshi</span></th></tr></thead>
+            <tbody id="ld-tu-body"></tbody>
+          </table>
+        </div>
+        <div class="table-tools"><button type="button" class="btn ghost" id="ld-tu-add">Shto rresht në tabelën A</button></div>
+        <div class="scroll">
+          <table id="ld-ta">
+            <caption>B. Lëvizja e përshpejtuar (topi në dërrasën e pjerrët)</caption>
+            <thead><tr><th class="num">Nr</th><th class="num">x (m)</th><th class="num">t (s)</th><th class="num">t² (s²)</th><th class="num">a = 2x/t² (m/s²)</th><th class="num">v = 2x/t (m/s)</th><th class="nocopy"><span class="note">Fshi</span></th></tr></thead>
+            <tbody id="ld-ta-body"></tbody>
+          </table>
+        </div>
+        <div class="table-tools"><button type="button" class="btn ghost" id="ld-ta-add">Shto rresht në tabelën B</button></div>
+      </div>
+      <div class="table-tools">
+        <button type="button" class="btn" id="ld-copy">Kopjo tabelat</button>
+        <button type="button" class="btn ghost" id="ld-sample">Rivendos shembullin</button>
+        <span class="msg" id="ld-msg" role="status"></span>
+      </div>
+      <textarea class="fb" id="ld-fb" hidden readonly aria-label="Teksti i tabelave për kopjim"></textarea>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="eyebrow">Grafiku</span><h3>Grafiku x–t i dy lëvizjeve</h3></div>
+      <div class="chart-box">
+        <div class="legend">
+          <span><i style="background:var(--accent)"></i>E njëtrajtshme (A)</span>
+          <span><i style="background:var(--series2)"></i>E përshpejtuar (B)</span>
+          <span><i class="dash"></i>Vija e përshtatur</span>
+        </div>
+        <svg class="chart" id="ld-chart" viewBox="0 0 640 330" role="img" aria-label="Grafiku pozicion–kohë për të dy lëvizjet"></svg>
+        <p id="ld-summary" class="hand"></p>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="eyebrow">Vëzhgimet</span><h3>Çfarë vërehet</h3></div>
+      <div class="obs">
+        <div class="obs-item"><span class="tag">E njëtrajtshme</span>
+          <p>Makina përshkon çdo 0,5 m për rreth 1 s. Raporti x/t del pothuajse i njëjtë në çdo rresht, pra <b>shpejtësia është konstante</b>. Grafiku x–t është një vijë e drejtë.</p></div>
+        <div class="obs-item"><span class="tag">E përshpejtuar</span>
+          <p>Topi në dërrasë lëviz gjithnjë e më shpejt. Për 0,25 m të para i duhet më shumë kohë se për 0,25 m të fundit. Grafiku x–t është një <b>parabolë</b>, ndërsa grafiku v–t në simulim është vijë e drejtë.</p></div>
+        <div class="obs-item"><span class="tag">Nxitimi</span>
+          <p>Vlera a = 2x/t² del pothuajse e njëjtë në çdo rresht të tabelës B, rreth 0,4 m/s². Kjo tregon se <span class="hl">nxitimi është konstant</span>.</p></div>
+        <div class="obs-item"><span class="tag">Pikat</span>
+          <p>Në simulim, pikat çdo 0,5 s janë në largësi të barabarta për lëvizjen e njëtrajtshme. Për lëvizjen e përshpejtuar që nis nga qetësia, largësitë rriten si 1 : 3 : 5 : 7.</p></div>
+      </div>
+      <div class="conclusion">
+        <span class="eyebrow">Përfundimi</span>
+        <p>Në <b>lëvizjen e njëtrajtshme</b> shpejtësia nuk ndryshon dhe rruga rritet në përpjesëtim me kohën. Në <b>lëvizjen njëtrajtësisht të përshpejtuar</b> shpejtësia rritet njëlloj çdo sekondë dhe rruga rritet me katrorin e kohës: kur koha dyfishohet, rruga katërfishohet.</p>
+        <p>Rënia e lirë nga Tema 1 është gjithashtu lëvizje njëtrajtësisht e përshpejtuar, me nxitim g ≈ 9,8 m/s².</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="eyebrow">Provo veten</span><h3>Test i shkurtër</h3></div>
+      <div class="quiz" data-quiz>
+        <div class="q">
+          <p class="q-text">1. Një makinë lëviz njëtrajtësisht dhe përshkon 3 m në 6 s. Sa është shpejtësia e saj?</p>
+          <div class="opts">
+            <button type="button">2 m/s</button>
+            <button type="button" data-ok>0,5 m/s</button>
+            <button type="button">18 m/s</button>
+          </div>
+          <p class="why" hidden><span class="verdict"></span><span class="exp">v = 3 m / 6 s = 0,5 m/s.</span></p>
+        </div>
+        <div class="q">
+          <p class="q-text">2. Një top niset nga qetësia me nxitim konstant. Nëse koha dyfishohet, rruga e përshkuar…</p>
+          <div class="opts">
+            <button type="button">dyfishohet</button>
+            <button type="button" data-ok>katërfishohet</button>
+            <button type="button">mbetet e njëjtë</button>
+          </div>
+          <p class="why" hidden><span class="verdict"></span><span class="exp">x = at²/2, kështu që kur t bëhet 2t, x bëhet 4 herë më e madhe.</span></p>
+        </div>
+        <div class="q">
+          <p class="q-text">3. Si duket grafiku x–t i lëvizjes së njëtrajtshme?</p>
+          <div class="opts">
+            <button type="button" data-ok>Vijë e drejtë e pjerrët</button>
+            <button type="button">Parabolë</button>
+            <button type="button">Vijë horizontale</button>
+          </div>
+          <p class="why" hidden><span class="verdict"></span><span class="exp">x = v·t është funksion linear i kohës, dhe pjerrësia e vijës është shpejtësia.</span></p>
+        </div>
+        <div class="quiz-bar"><button type="button" class="btn ghost quiz-reset">Fillo nga e para</button><span class="quiz-score" role="status"></span></div>
+      </div>
+    </section>
+  </article>
+
+  <footer>Laboratori i Fizikës · Rënia e lirë · Lavjerrësi · Stafeta · Lëvizja drejtvizore · Punoi: Dion Durma</footer>
 </main>
 
+<script src="js/common.js"></script>
+<script src="js/renia.js"></script>
+<script src="js/lavjerresi.js"></script>
+<script src="js/stafeta.js"></script>
+<script src="js/levizja.js"></script>
 <script>
-(function () {
-  "use strict";
-  var G = 9.81;
-  var OBJS = [
-    { id: "pupla", name: "Pupla", vt: 0.6 },
-    { id: "zari", name: "Zari", vt: 17.4 },
-    { id: "tapa", name: "Tapa e verës", vt: 7.6 }
-  ];
-  var NOTEBOOK_VT = 8.0;
-
-  function css(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
-  function fmt(n, d) { if (d === undefined) d = 2; return isFinite(n) ? n.toFixed(d).replace(".", ",") : "–"; }
-  function num(s) { var v = parseFloat(String(s).replace(",", ".")); return isFinite(v) ? v : NaN; }
-
-  /* ---------- Drawing of the objects ---------- */
-  function drawFeather(ctx, x, y, s, rot) {
-    ctx.save(); ctx.translate(x, y); ctx.rotate(rot || 0);
-    var c = css("--feather");
-    ctx.strokeStyle = c; ctx.fillStyle = c;
-    ctx.globalAlpha = 0.35;
-    ctx.beginPath();
-    ctx.moveTo(-s, 0);
-    ctx.quadraticCurveTo(-s * 0.2, -s * 0.55, s * 0.9, -s * 0.12);
-    ctx.quadraticCurveTo(s * 0.2, s * 0.45, -s, 0);
-    ctx.fill();
-    ctx.globalAlpha = 1;
-    ctx.lineWidth = Math.max(1, s * 0.07);
-    ctx.beginPath(); ctx.moveTo(-s * 1.2, s * 0.08); ctx.quadraticCurveTo(0, -s * 0.05, s * 0.95, -s * 0.12); ctx.stroke();
-    ctx.lineWidth = Math.max(0.6, s * 0.03);
-    for (var i = -0.7; i < 0.8; i += 0.18) {
-      ctx.beginPath(); ctx.moveTo(s * i, -s * 0.02 * i);
-      ctx.lineTo(s * (i + 0.15), -s * 0.38 * (1 - Math.abs(i) * 0.6)); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(s * i, -s * 0.02 * i);
-      ctx.lineTo(s * (i + 0.12), s * 0.3 * (1 - Math.abs(i) * 0.6)); ctx.stroke();
-    }
-    ctx.restore();
-  }
-  function rr(ctx, x, y, w, h, r) {
-    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
-  }
-  function drawDice(ctx, x, y, s, rot) {
-    ctx.save(); ctx.translate(x, y); ctx.rotate(rot || 0);
-    rr(ctx, -s, -s, 2 * s, 2 * s, s * 0.3);
-    ctx.fillStyle = css("--dice"); ctx.fill();
-    ctx.lineWidth = Math.max(1, s * 0.08); ctx.strokeStyle = css("--ink"); ctx.stroke();
-    ctx.fillStyle = css("--dice-pip");
-    var p = s * 0.5, r = s * 0.17;
-    [[-p, -p], [p, -p], [0, 0], [-p, p], [p, p]].forEach(function (q) { ctx.beginPath(); ctx.arc(q[0], q[1], r, 0, 7); ctx.fill(); });
-    ctx.restore();
-  }
-  function drawCork(ctx, x, y, s, rot) {
-    ctx.save(); ctx.translate(x, y); ctx.rotate(rot || 0);
-    var w = s * 2.4, h = s * 1.3;
-    rr(ctx, -w / 2, -h / 2, w, h, h * 0.25);
-    ctx.fillStyle = css("--cork"); ctx.fill();
-    ctx.lineWidth = Math.max(1, s * 0.07); ctx.strokeStyle = css("--cork-dark"); ctx.stroke();
-    ctx.fillStyle = css("--cork-dark");
-    var pts = [[-0.7, -0.2], [-0.3, 0.25], [0.1, -0.15], [0.5, 0.2], [0.75, -0.25], [-0.05, 0.05], [0.35, -0.3], [-0.55, 0.3]];
-    pts.forEach(function (q) { ctx.beginPath(); ctx.arc(q[0] * w / 2, q[1] * h, s * 0.07, 0, 7); ctx.fill(); });
-    ctx.restore();
-  }
-  function drawNotebook(ctx, x, y, w) {
-    var h = Math.max(6, w * 0.09);
-    ctx.fillStyle = css("--notebook");
-    rr(ctx, x - w / 2, y, w, h, 2); ctx.fill();
-    ctx.fillStyle = css("--card");
-    ctx.fillRect(x - w / 2 + 2, y + h * 0.35, w - 4, h * 0.3);
-    return h;
-  }
-  var DRAW = { pupla: drawFeather, zari: drawDice, tapa: drawCork };
-
-  // hero + table icons
-  function drawIcons() {
-    document.querySelectorAll("canvas[data-icon]").forEach(function (cv) {
-      var ctx = cv.getContext("2d"); ctx.clearRect(0, 0, cv.width, cv.height);
-      var k = cv.dataset.icon, c = cv.width / 2;
-      if (k === "pupla") drawFeather(ctx, c, c + 3, cv.width * 0.36, -0.5);
-      else if (k === "zari") drawDice(ctx, c, c, cv.width * 0.3, 0.2);
-      else if (k === "tapa") drawCork(ctx, c, c, cv.width * 0.28, -0.4);
-      else if (k === "fletore") {
-        ctx.fillStyle = css("--notebook"); rr(ctx, c - cv.width * 0.28, c - cv.width * 0.34, cv.width * 0.56, cv.width * 0.68, 4); ctx.fill();
-        ctx.fillStyle = css("--card"); ctx.fillRect(c - cv.width * 0.1, c - cv.width * 0.18, cv.width * 0.3, cv.width * 0.1);
-        ctx.strokeStyle = css("--ink"); ctx.lineWidth = 2;
-        for (var i = 0; i < 5; i++) { ctx.beginPath(); ctx.arc(c - cv.width * 0.28, c - cv.width * 0.24 + i * cv.width * 0.12, cv.width * 0.04, 0, 7); ctx.stroke(); }
-      }
-    });
-  }
-
-  /* ---------- Simulation ---------- */
-  var stage = document.getElementById("stage");
-  var sctx = stage.getContext("2d");
-  var mode = "vec";
-  var H = 1.5;
-  var running = false, simT = 0, lastTs = 0;
-  var bodies = [];
-  var foot = document.getElementById("simFoot");
-
-  function resetBodies() {
-    bodies = OBJS.map(function (o) { return { o: o, y: 0, v: 0, done: false, tEnd: null }; });
-    simT = 0;
-  }
-  function sizeStage() {
-    var dpr = window.devicePixelRatio || 1;
-    var r = stage.getBoundingClientRect();
-    stage.width = Math.round(r.width * dpr); stage.height = Math.round(r.height * dpr);
-    sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    draw();
-  }
-  function step(dt) {
-    var allDone = true;
-    bodies.forEach(function (b) {
-      if (b.done) return;
-      var vt = mode === "fl" ? NOTEBOOK_VT : b.o.vt;
-      var a = G - G * b.v * b.v / (vt * vt);
-      var v2 = b.v + a * dt, y2 = b.y + (b.v + v2) / 2 * dt;
-      if (y2 >= H) {
-        var frac = (H - b.y) / (y2 - b.y || 1);
-        b.tEnd = simT + frac * dt; b.y = H; b.v = v2; b.done = true;
-      } else { b.y = y2; b.v = v2; allDone = false; }
-    });
-    simT += dt;
-    return allDone;
-  }
-  function frame(ts) {
-    if (!running) return;
-    var real = Math.min(0.05, (ts - lastTs) / 1000); lastTs = ts;
-    var speed = document.getElementById("slow").checked ? 0.25 : 1;
-    var dt = real * speed, sub = Math.max(1, Math.ceil(dt / 0.001)), done = false;
-    for (var i = 0; i < sub; i++) { done = step(dt / sub); if (done) break; }
-    draw();
-    if (done) { running = false; finish(); } else requestAnimationFrame(frame);
-  }
-  function finish() {
-    var parts = bodies.map(function (b) { return b.o.name + ": " + fmt(b.tEnd) + " s"; });
-    var t0 = Math.sqrt(2 * H / G);
-    foot.innerHTML = "<b>" + (mode === "fl" ? "Mbi fletore" : "Veç e veç") + ", h = " + fmt(H, 1) + " m.</b> " + parts.join(" · ") + " · Koha në boshllëk: " + fmt(t0) + " s";
-  }
-  function draw() {
-    var r = stage.getBoundingClientRect(), W = r.width, Hpx = r.height;
-    sctx.clearRect(0, 0, W, Hpx);
-    var top = 58, ground = Hpx - 46, ruler = 54;
-    var ppm = (ground - top) / H;
-    var ink = css("--ink"), muted = css("--muted"), line = css("--line"), accent = css("--accent");
-    // ground
-    sctx.fillStyle = line; sctx.fillRect(0, ground, W, 2);
-    // ruler
-    sctx.strokeStyle = muted; sctx.fillStyle = muted; sctx.lineWidth = 1;
-    sctx.font = "11px " + css("--f-mono").split(",")[0].replace(/"/g, "") + ", monospace";
-    sctx.textAlign = "right"; sctx.textBaseline = "middle";
-    sctx.beginPath(); sctx.moveTo(ruler, top); sctx.lineTo(ruler, ground); sctx.stroke();
-    for (var m = 0; m <= H + 1e-6; m += 0.1) {
-      var yy = ground - m * ppm, major = Math.abs(m * 2 - Math.round(m * 2)) < 1e-6;
-      sctx.beginPath(); sctx.moveTo(ruler - (major ? 9 : 4), yy); sctx.lineTo(ruler, yy); sctx.stroke();
-      if (major) sctx.fillText(fmt(m, 1) + " m", ruler - 12, yy);
-    }
-    // release line
-    sctx.setLineDash([4, 4]); sctx.strokeStyle = accent;
-    sctx.beginPath(); sctx.moveTo(ruler, top); sctx.lineTo(W - 8, top); sctx.stroke(); sctx.setLineDash([]);
-    // lanes
-    var laneW = (W - ruler - 8) / 3;
-    var s = Math.max(9, Math.min(15, laneW * 0.09));
-    bodies.forEach(function (b, i) {
-      var cx = ruler + laneW * (i + 0.5);
-      var y = top + b.y * ppm;
-      // label + timer
-      sctx.textAlign = "center"; sctx.textBaseline = "alphabetic";
-      sctx.fillStyle = ink; sctx.font = "600 14px " + css("--f-body").split(",")[0].replace(/"/g, "") + ", serif";
-      sctx.fillText(b.o.name, cx, Hpx - 18);
-      sctx.font = "600 15px " + css("--f-mono").split(",")[0].replace(/"/g, "") + ", monospace";
-      sctx.fillStyle = b.done ? accent : muted;
-      var tShow = b.done ? b.tEnd : (running || simT > 0 ? simT : 0);
-      sctx.fillText(fmt(tShow) + " s", cx, 24);
-      if (i > 0) { sctx.strokeStyle = line; sctx.beginPath(); sctx.moveTo(ruler + laneW * i, top + 10); sctx.lineTo(ruler + laneW * i, ground - 4); sctx.stroke(); }
-      if (mode === "fl") {
-        var nbW = Math.min(laneW * 0.62, 96), nbH = Math.max(6, nbW * 0.09);
-        var nbY = y - nbH; // notebook bottom touches position
-        drawNotebook(sctx, cx, nbY, nbW);
-        var objH = b.o.id === "zari" ? s : b.o.id === "tapa" ? s * 0.65 : s * 0.3;
-        DRAW[b.o.id](sctx, cx, nbY - objH - 1, s, b.o.id === "pupla" ? -0.08 : 0);
-      } else {
-        var dx = 0, rot = 0, lift = b.o.id === "zari" ? s : b.o.id === "tapa" ? s * 0.65 : s * 0.4;
-        if (b.o.id === "pupla" && !b.done) {
-          var amp = Math.min(1, simT * 1.5) * Math.min(laneW * 0.25, 28);
-          dx = amp * Math.sin(2.4 * simT); rot = 0.55 * Math.cos(2.4 * simT) * Math.min(1, simT * 1.5);
-        }
-        if (b.o.id === "zari" && b.y > 0) rot = b.y * 2.2;
-        if (b.o.id === "tapa" && b.y > 0) rot = b.y * 1.1;
-        DRAW[b.o.id](sctx, cx + dx, y - lift, s, rot);
-      }
-    });
-  }
-  function setMode(m) {
-    mode = m;
-    document.getElementById("modeVec").setAttribute("aria-pressed", m === "vec");
-    document.getElementById("modeFl").setAttribute("aria-pressed", m === "fl");
-    running = false; resetBodies(); draw();
-    foot.innerHTML = m === "fl" ? "Objektet janë vendosur mbi fletore. Shtyp <b>Hidh</b>." : "Shtyp <b>Hidh</b> për të lëshuar objektet.";
-  }
-  document.getElementById("modeVec").addEventListener("click", function () { setMode("vec"); });
-  document.getElementById("modeFl").addEventListener("click", function () { setMode("fl"); });
-  document.getElementById("hRange").addEventListener("input", function (e) {
-    H = parseFloat(e.target.value); document.getElementById("hOut").textContent = fmt(H, 1) + " m";
-    running = false; resetBodies(); draw();
-  });
-  document.getElementById("drop").addEventListener("click", function () {
-    resetBodies(); running = true; foot.textContent = "Duke rënë…";
-    lastTs = performance.now(); requestAnimationFrame(frame);
-  });
-  document.getElementById("reset").addEventListener("click", function () { setMode(mode); });
-
-  /* ---------- Table ---------- */
-  var KEY = "renia-e-lire-tabela-v1";
-  var CONDS = [{ id: "vec", name: "Veç e veç" }, { id: "fl", name: "Mbi fletore" }];
-  var SAMPLE = {
-    h: "1,5",
-    rows: {
-      "vec-pupla": { t: ["2,41", "2,86", "2,63"], n: "Lëkundet anash, rrotullohet, bie shumë ngadalë" },
-      "vec-zari": { t: ["0,58", "0,55", "0,57"], n: "Bie drejt dhe shpejt" },
-      "vec-tapa": { t: ["0,60", "0,62", "0,59"], n: "Bie shpejt, pak pas zarit" },
-      "fl-pupla": { t: ["0,61", "0,58", "0,60"], n: "Qëndron mbi fletore, bie bashkë me të" },
-      "fl-zari": { t: ["0,59", "0,57", "0,60"], n: "Bie bashkë me fletoren" },
-      "fl-tapa": { t: ["0,58", "0,60", "0,59"], n: "Bie bashkë me fletoren" }
-    }
-  };
-  var state = JSON.parse(JSON.stringify(SAMPLE));
-  try { var saved = localStorage.getItem(KEY); if (saved) { var p = JSON.parse(saved); if (p && p.rows) state = p; } } catch (e) {}
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
-
-  var tbody = document.getElementById("tbody");
-  function buildTable() {
-    tbody.innerHTML = "";
-    CONDS.forEach(function (c) {
-      OBJS.forEach(function (o, i) {
-        var key = c.id + "-" + o.id, row = state.rows[key] || (state.rows[key] = { t: ["", "", ""], n: "" });
-        var tr = document.createElement("tr");
-        var html = "";
-        if (i === 0) html += '<td class="cond" rowspan="3">' + c.name + "</td>";
-        html += '<td><span class="obj"><canvas data-icon="' + o.id + '" width="44" height="44"></canvas>' + o.name + "</span></td>";
-        for (var k = 0; k < 3; k++) html += '<td class="num"><input class="tin" id="t-' + key + "-" + k + '" data-key="' + key + '" data-k="' + k + '" inputmode="decimal" aria-label="' + c.name + ", " + o.name + ", matja " + (k + 1) + '" value="' + (row.t[k] || "") + '"></td>';
-        html += '<td class="num avg" id="avg-' + key + '"></td><td class="num" id="g-' + key + '"></td>';
-        html += '<td><input class="nin" id="n-' + key + '" data-key="' + key + '" aria-label="Vërejtje për ' + o.name + ", " + c.name + '"></td>';
-        tr.innerHTML = html;
-        tbody.appendChild(tr);
-        tr.querySelector(".nin").value = row.n || "";
-      });
-    });
-    drawIcons();
-  }
-  function avgOf(key) {
-    var vals = state.rows[key].t.map(num).filter(function (v) { return isFinite(v) && v > 0; });
-    if (!vals.length) return NaN;
-    return vals.reduce(function (a, b) { return a + b; }, 0) / vals.length;
-  }
-  function recalc() {
-    var h = num(state.h);
-    document.getElementById("t0").textContent = isFinite(h) && h > 0 ? "Koha teorike në boshllëk: t = √(2h/g) = " + fmt(Math.sqrt(2 * h / G)) + " s" : "Shkruaj lartësinë në metra.";
-    CONDS.forEach(function (c) {
-      OBJS.forEach(function (o) {
-        var key = c.id + "-" + o.id, a = avgOf(key);
-        document.getElementById("avg-" + key).textContent = fmt(a);
-        document.getElementById("g-" + key).textContent = isFinite(a) && isFinite(h) ? fmt(2 * h / (a * a)) : "–";
-      });
-    });
-    drawChart();
-  }
-  tbody.addEventListener("input", function (e) {
-    var t = e.target, key = t.dataset.key;
-    if (!key) return;
-    if (t.classList.contains("tin")) state.rows[key].t[+t.dataset.k] = t.value;
-    else state.rows[key].n = t.value;
-    save(); recalc();
-  });
-  var hTable = document.getElementById("hTable");
-  hTable.value = state.h;
-  hTable.addEventListener("input", function () { state.h = hTable.value; save(); recalc(); });
-
-  document.getElementById("sampleBtn").addEventListener("click", function () {
-    state = JSON.parse(JSON.stringify(SAMPLE)); hTable.value = state.h; save(); buildTable(); recalc();
-    msg("Vlerat shembull u rivendosën.");
-  });
-  document.getElementById("clearBtn").addEventListener("click", function () {
-    Object.keys(state.rows).forEach(function (k) { state.rows[k].t = ["", "", ""]; });
-    save(); buildTable(); recalc(); msg("Kohët u pastruan. Shkruaj matjet e tua.");
-  });
-  function msg(s) { var el = document.getElementById("copyMsg"); el.textContent = s; }
-  function tableText() {
-    var h = num(state.h);
-    var out = ["Rënia e lirë · h = " + state.h + " m",
-      ["Kushti", "Objekti", "t1 (s)", "t2 (s)", "t3 (s)", "t mesatare (s)", "g = 2h/t² (m/s²)", "Çfarë vërehet"].join("\t")];
-    CONDS.forEach(function (c) {
-      OBJS.forEach(function (o) {
-        var key = c.id + "-" + o.id, r = state.rows[key], a = avgOf(key);
-        out.push([c.name, o.name, r.t[0], r.t[1], r.t[2], fmt(a), isFinite(a) && isFinite(h) ? fmt(2 * h / (a * a)) : "", r.n].join("\t"));
-      });
-    });
-    return out.join("\n");
-  }
-  document.getElementById("copyBtn").addEventListener("click", function () {
-    var text = tableText(), fb = document.getElementById("copyFallback");
-    function fallback() { fb.hidden = false; fb.value = text; fb.focus(); fb.select(); msg("Zgjidh tekstin poshtë dhe kopjoje me Ctrl+C."); }
-    try {
-      navigator.clipboard.writeText(text).then(function () { fb.hidden = true; msg("Tabela u kopjua. Ngjite në Word ose Excel."); }, fallback);
-    } catch (e) { fallback(); }
-  });
-
-  /* ---------- Chart ---------- */
-  function drawChart() {
-    var svg = document.getElementById("chart");
-    var W = 640, L = 118, R = 60, T = 8, rowH = 38, gapC = 18;
-    var rows = [];
-    OBJS.forEach(function (o) { rows.push({ o: o, vec: avgOf("vec-" + o.id), fl: avgOf("fl-" + o.id) }); });
-    var max = 0; rows.forEach(function (r) { [r.vec, r.fl].forEach(function (v) { if (isFinite(v)) max = Math.max(max, v); }); });
-    var stepT = max > 2 ? 0.5 : max > 1 ? 0.25 : 0.1;
-    var top = Math.max(stepT, Math.ceil((max || 0.1) / stepT) * stepT);
-    var Hs = T + rows.length * (rowH * 2 + gapC) + 30;
-    svg.setAttribute("viewBox", "0 0 " + W + " " + Hs);
-    var x = function (v) { return L + (W - L - R) * v / top; };
-    var s = "";
-    for (var t = 0; t <= top + 1e-9; t += stepT) {
-      var xx = x(t);
-      s += '<line x1="' + xx + '" y1="' + T + '" x2="' + xx + '" y2="' + (Hs - 24) + '" stroke="var(--line)" stroke-width="1"/>';
-      s += '<text x="' + xx + '" y="' + (Hs - 8) + '" fill="var(--muted)" font-size="12" text-anchor="middle" font-family="var(--f-mono)">' + fmt(t, stepT < 0.25 ? 1 : 2) + ' s</text>';
-    }
-    var h0 = num(state.h);
-    if (isFinite(h0) && h0 > 0) {
-      var t0 = Math.sqrt(2 * h0 / G);
-      if (t0 <= top) {
-        s += '<line x1="' + x(t0) + '" y1="' + T + '" x2="' + x(t0) + '" y2="' + (Hs - 24) + '" stroke="var(--ink)" stroke-dasharray="4 4" stroke-width="1.3"/>';
-        s += '<text x="' + (x(t0) + 5) + '" y="' + (T + 12) + '" fill="var(--ink)" font-size="12" font-family="var(--f-mono)">boshllëk ' + fmt(t0) + ' s</text>';
-      }
-    }
-    rows.forEach(function (r, i) {
-      var y = T + 20 + i * (rowH * 2 + gapC);
-      s += '<text x="' + (L - 12) + '" y="' + (y + rowH - 4) + '" fill="var(--ink)" font-size="14" text-anchor="end" font-family="var(--f-body)" font-weight="600">' + r.o.name + '</text>';
-      [["vec", "var(--accent)"], ["fl", "var(--series2)"]].forEach(function (pair, j) {
-        var v = r[pair[0]], yy = y + j * (rowH - 6);
-        if (isFinite(v)) {
-          s += '<rect x="' + L + '" y="' + yy + '" width="' + Math.max(1, x(v) - L) + '" height="' + (rowH - 14) + '" rx="3" fill="' + pair[1] + '"/>';
-          s += '<text x="' + (x(v) + 6) + '" y="' + (yy + rowH / 2 - 2) + '" fill="var(--ink)" font-size="12.5" font-family="var(--f-mono)" dominant-baseline="middle">' + fmt(v) + '</text>';
-        } else {
-          s += '<text x="' + (L + 4) + '" y="' + (yy + rowH / 2 - 2) + '" fill="var(--muted)" font-size="12" font-family="var(--f-mono)" dominant-baseline="middle">pa matje</text>';
-        }
-      });
-    });
-    svg.innerHTML = s;
-
-    // summary
-    var sum = document.getElementById("summary");
-    var pf = avgOf("vec-pupla"), zr = avgOf("vec-zari");
-    var flVals = OBJS.map(function (o) { return avgOf("fl-" + o.id); }).filter(isFinite);
-    var parts = [];
-    if (isFinite(pf) && isFinite(zr)) parts.push("Veç e veç, pupla bie rreth " + fmt(pf / zr, 1) + " herë më ngadalë se zari.");
-    if (flVals.length > 1) parts.push("Mbi fletore, diferenca mes më të shpejtit dhe më të ngadaltit është vetëm " + fmt(Math.max.apply(null, flVals) - Math.min.apply(null, flVals)) + " s.");
-    sum.textContent = parts.length ? "Sipas tabelës: " + parts.join(" ") : "Plotëso tabelën për të parë krahasimin.";
-  }
-
-  /* ---------- Init ---------- */
-  resetBodies();
-  buildTable();
-  recalc();
-  sizeStage();
-  if (window.ResizeObserver) new ResizeObserver(sizeStage).observe(stage);
-  else window.addEventListener("resize", sizeStage);
-  var mq = window.matchMedia("(prefers-color-scheme: dark)");
-  var redraw = function () { drawIcons(); draw(); };
-  if (mq.addEventListener) mq.addEventListener("change", redraw);
-  new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
-})();
+  Lab.drawIcons();
+  document.querySelectorAll("[data-quiz]").forEach(Lab.quiz);
+  Lab.initNav();
 </script>
 </body>
 </html>
